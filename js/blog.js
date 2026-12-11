@@ -158,13 +158,13 @@ window.TESWAY_BLOG = {
   }
 
   function post(p, k, lead) {
-    return '<a class="bpost' + (lead ? ' bpost--lead' : '') + '" href="#blog" style="--i:' + k + '">' +
+    return '<a class="bpost' + (lead ? ' bpost--lead' : '') + '" href="blog.html#story-' + (data.posts.indexOf(p) + 1) + '" style="--i:' + k + '">' +
       '<span class="bpost__img"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"></span>' +
       '<span class="bpost__body">' +
         '<span class="bpost__meta"><b>' + p.cat + '</b><i></i>' + p.date + '<i></i>' + p.read + ' min read</span>' +
         '<strong class="bpost__title"><span>' + p.title + '</span></strong>' +
         (lead ? '<span class="bpost__text">' + p.text + '</span><span class="bpost__foot">' + author(p, true) +
-          '<span class="bpost__more">Read story' + arrow + '</span></span>' : author(p, false)) +
+          '<span class="bpost__more">Explore story' + arrow + '</span></span>' : author(p, false)) +
       '</span></a>';
   }
 
@@ -173,7 +173,7 @@ window.TESWAY_BLOG = {
       '<div class="blog__cats" role="tablist" aria-label="Blog categories">' + data.cats.map(function (c) {
         return '<button class="blog__cat" type="button" role="tab" data-cat="' + c + '">' + c + '</button>';
       }).join('') + '</div>' +
-      '<a class="hbtn hbtn--line blog__all" href="#blog">View all stories' + arrow + '</a>' +
+      '<a class="hbtn hbtn--line blog__all" href="blog.html">View all stories' + arrow + '</a>' +
     '</div>' +
     '<div class="blog__grid" aria-live="polite"></div>';
 

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Journal | TESWAY · Go Far Away</title>
+  <meta name="description" content="Explore ride stories, e-bike guides, technology and news from the TESWAY crew.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,600;0,800;1,800&display=swap">
+  <link rel="stylesheet" href="css/base.css?v=22">
+  <link rel="stylesheet" href="css/notice.css?v=20">
+  <link rel="stylesheet" href="css/nav.css?v=21">
+  <link rel="stylesheet" href="css/site.css?v=2">
+  <link rel="stylesheet" href="css/mnav.css?v=22">
+  <link rel="stylesheet" href="css/mega.css?v=22">
+  <link rel="stylesheet" href="css/tmega.css?v=20">
+  <link rel="stylesheet" href="css/hero.css?v=21">
+  <link rel="stylesheet" href="css/foot.css?v=20">
+  <link rel="stylesheet" href="css/cart.css?v=20">
+  <link rel="stylesheet" href="css/search.css?v=20">
+  <link rel="stylesheet" href="css/dock.css?v=20">
+  <link rel="stylesheet" href="css/scrollbar.css?v=20">
+  <link rel="stylesheet" href="css/btn.css?v=23">
+  <link rel="stylesheet" href="css/journal.css?v=1">
+</head>
+<body>
+  <div class="battery" aria-hidden="true"><i id="batteryFill"></i></div>
+  <aside class="notice" id="notice" aria-label="Announcements"></aside>
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="index.html" aria-label="TESWAY home"><img src="Images/logo2.png" alt="TESWAY · Go Far Away" width="2875" height="624" decoding="async"></a>
+    <nav class="nav__menu" id="navMenu" aria-label="Main navigation">
+      <a href="#hot" data-mega aria-haspopup="true" aria-expanded="false">Bikes</a>
+      <a href="#hot" data-tmega="performance">Performance</a>
+      <a href="collection.html?c=dual">Dual Drive</a>
+      <a href="product.html?id=dual">X1 Dual-Drive</a>
+      <a href="#uses" data-tmega="scenes">Scenes</a>
+      <a href="#uses">Range</a>
+      <a href="#brand" data-tmega="brand">Brand</a>
+    </nav>
+    <div class="nav__tools" aria-label="Account tools">
+      <button class="nav__icon" id="navSearch" type="button" aria-label="Search" title="Search (/)" aria-controls="search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="ico-base"><circle cx="11" cy="11" r="5"/><path d="M15.2 15.2 19.2 19.2"/></g><g class="ico-draw"><circle cx="11" cy="11" r="5" pathLength="1"/><path d="M15.2 15.2 19.2 19.2" pathLength="1"/></g></svg>
+      </button>
+      <a class="nav__icon" href="#foot" aria-label="Sign in" title="Sign in">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="ico-base"><circle cx="12" cy="8.5" r="3.2"/><path d="M6.2 18.6c1.2-2.6 3.3-3.9 5.8-3.9s4.6 1.3 5.8 3.9"/></g><g class="ico-draw"><circle cx="12" cy="8.5" r="3.2" pathLength="1"/><path d="M6.2 18.6c1.2-2.6 3.3-3.9 5.8-3.9s4.6 1.3 5.8 3.9" pathLength="1"/></g></svg>
+      </a>
+      <button class="nav__icon" id="navCart" type="button" aria-label="Cart" title="Cart" aria-controls="cart" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="ico-base"><path d="M3.8 5.2h2l2 9.4h10l1.7-6.6H8.4"/><circle cx="10" cy="17.6" r="1.2"/><circle cx="16.4" cy="17.6" r="1.2"/></g><g class="ico-draw"><path d="M3.8 5.2h2l2 9.4h10l1.7-6.6H8.4" pathLength="1"/><circle cx="10" cy="17.6" r="1.2" pathLength="1"/><circle cx="16.4" cy="17.6" r="1.2" pathLength="1"/></g></svg>
+        <i class="nav__badge" data-count="0">0</i>
+      </button>
+    </div>
+    <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="journal-intro" aria-labelledby="journalTitle">
+      <nav class="journal-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Journal</span></nav>
+      <div class="journal-intro__head">
+        <div><p class="eyebrow eyebrow--dot">The TESWAY journal</p><h1 id="journalTitle">GO FAR.<br><em>STAY CURIOUS.</em></h1></div>
+        <p>Good rides have stories behind them. Find inspiration, practical advice and a little more reason to get out there.</p>
+      </div>
+      <div id="journalFeature"></div>
+    </section>
+
+    <section class="journal-stories" id="stories" aria-labelledby="storiesTitle">
+      <div class="journal-stories__head">
+        <div class="sec-head"><p class="eyebrow eyebrow--dot">The latest from TESWAY</p><h2 id="storiesTitle">All <em>Stories</em></h2></div>
+        <p>For wherever the road takes you.</p>
+      </div>
+      <div class="journal-toolbar">
+        <div class="journal-filters" id="journalFilters" role="group" aria-label="Filter stories by category"></div>
+        <p class="journal-count" id="journalCount" role="status" aria-live="polite"></p>
+      </div>
+      <div class="journal-grid" id="journalGrid"></div>
+    </section>
+  </main>
+  <footer class="foot" id="foot"></footer>
+  <script src="js/notice.js?v=20" defer></script>
+  <script src="js/main.js?v=20" defer></script>
+  <script src="js/site.js?v=3" defer></script>
+  <script src="js/mega.js?v=21" defer></script>
+  <script src="js/tmega.js?v=22" defer></script>
+  <script src="js/mnav.js?v=20" defer></script>
+  <script src="js/foot.js?v=23" defer></script>
+  <script src="js/cart.js?v=21" defer></script>
+  <script src="js/search.js?v=21" defer></script>
+  <script src="js/dock.js?v=21" defer></script>
+  <script src="js/scrollbar.js?v=21" defer></script>
+  <script src="js/blog.js?v=21" defer></script>
+  <script src="js/journal.js?v=1" defer></script>
+  <script src="js/xlink.js?v=1" defer></script>
+</body>
+</html>

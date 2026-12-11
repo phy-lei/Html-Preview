@@ -174,5 +174,6 @@ html { font-size: calc(min(100vw / 390, 100svh / 844) * 16); }          /* 设�
 - 数据与视图分离：`xxx-data.js`（`window.TESWAY_XXX`）+ `xxx.js`（IIFE 渲染与交互）。
 - 类名 BEM 风格：`.block__elem`、`.block--mod`、状态 `.is-open / .is-on / .is-hide`。
 - 本地预览：`npx -y http-server -p 5173 -c-1`；生成长图：见 `tools/preview-shot.js`。
+- 日志聚合页为 `blog.html`，复用 `js/blog.js` 中的 `TESWAY_BLOG` 数据；首篇为精选，全部文章可按分类筛选。当前数据仅包含摘要，没有文章正文或详情页。
 
 > ⚠️ 当前站内文案、价格、参数、媒体评价、联系方式等均为**占位内容**，上线前需替换为真实数据。
