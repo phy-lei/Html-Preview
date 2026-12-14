@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/dock.css?v=20">
   <link rel="stylesheet" href="css/scrollbar.css?v=20">
   <link rel="stylesheet" href="css/btn.css?v=23">
-  <link rel="stylesheet" href="css/journal.css?v=1">
+  <link rel="stylesheet" href="css/journal.css?v=15">
 </head>
 <body>
   <div class="battery" aria-hidden="true"><i id="batteryFill"></i></div>
@@ -56,12 +56,25 @@
 
   <main id="top">
     <section class="journal-intro" aria-labelledby="journalTitle">
-      <nav class="journal-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Journal</span></nav>
-      <div class="journal-intro__head">
-        <div><p class="eyebrow eyebrow--dot">The TESWAY journal</p><h1 id="journalTitle">GO FAR.<br><em>STAY CURIOUS.</em></h1></div>
-        <p>Good rides have stories behind them. Find inspiration, practical advice and a little more reason to get out there.</p>
+      <div class="journal-intro__top">
+        <nav class="journal-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Journal</span></nav>
+        <span class="journal-intro__edition">Stories for the road ahead <span> / 01</span></span>
       </div>
-      <div id="journalFeature"></div>
+      <div class="journal-intro__content">
+        <div class="journal-intro__head">
+          <h1 id="journalTitle">GO FAR.<br class="journal-intro__title-break"> <em>STAY<br class="journal-intro__break"> CURIOUS.</em></h1>
+        </div>
+        <div class="journal-featured-wrap">
+          <div class="journal-featured__head"><span>EDITOR'S PICKS <span class="journal-featured__cue">/ HOVER TO EXPLORE</span></span><span>01 — 02 / THE JOURNAL</span><button class="journal-featured__toggle hbtn hbtn--line" id="journalFeatureToggle" type="button" aria-controls="journalFeature" aria-expanded="false"><span>Explore stories</span><svg class="journal-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+          <div class="journal-featured-stage">
+            <div class="journal-featured" id="journalFeature" aria-label="Featured stories"></div>
+            <svg class="journal-featured__outline" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <rect width="100" height="100" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="journal-intro__footer" aria-hidden="true"><span>TESWAY / GO FAR AWAY</span><span>THE JOURNEY IS THE STORY</span></div>
     </section>
 
     <section class="journal-stories" id="stories" aria-labelledby="storiesTitle">
@@ -74,6 +87,7 @@
         <p class="journal-count" id="journalCount" role="status" aria-live="polite"></p>
       </div>
       <div class="journal-grid" id="journalGrid"></div>
+      <div class="journal-more"><button type="button" class="journal-more__button hbtn hbtn--line" id="journalMore" aria-controls="journalGrid" hidden>View more <svg class="journal-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
     </section>
   </main>
   <footer class="foot" id="foot"></footer>
@@ -88,8 +102,8 @@
   <script src="js/search.js?v=21" defer></script>
   <script src="js/dock.js?v=21" defer></script>
   <script src="js/scrollbar.js?v=21" defer></script>
-  <script src="js/blog.js?v=21" defer></script>
-  <script src="js/journal.js?v=1" defer></script>
+  <script src="js/blog.js?v=22" defer></script>
+  <script src="js/journal.js?v=9" defer></script>
   <script src="js/xlink.js?v=1" defer></script>
 </body>
 </html>

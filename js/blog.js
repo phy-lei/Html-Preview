@@ -158,7 +158,7 @@ window.TESWAY_BLOG = {
   }
 
   function post(p, k, lead) {
-    return '<a class="bpost' + (lead ? ' bpost--lead' : '') + '" href="blog.html#story-' + (data.posts.indexOf(p) + 1) + '" style="--i:' + k + '">' +
+    return '<a class="bpost' + (lead ? ' bpost--lead' : '') + '" href="article.html?id=' + (data.posts.indexOf(p) + 1) + '" style="--i:' + k + '">' +
       '<span class="bpost__img"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"></span>' +
       '<span class="bpost__body">' +
         '<span class="bpost__meta"><b>' + p.cat + '</b><i></i>' + p.date + '<i></i>' + p.read + ' min read</span>' +
