@@ -47,15 +47,17 @@
           }).join('') +
         '</div>' +
         '<aside class="story-toc" aria-label="Story tools">' +
+          '<div class="story-toc__area"><div class="story-toc__sticky">' +
+          '<nav class="story-toc__inner" aria-label="Table of contents"><button type="button" class="story-toc__label" id="storyTocToggle" aria-controls="storyTocList" aria-expanded="true"><span>In this story</span><span>' + number(chapters.length - 1) + ' sections <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>' +
+          '<div class="story-toc__track" id="storyTocList"><div class="story-toc__rail" aria-hidden="true"><span class="story-toc__fill"></span><span class="story-toc__marker"></span></div><ol>' + chapters.map(function (chapter, index) {
+            return '<li><a href="#chapter-' + (index + 1) + '"' + (index === 0 ? ' aria-current="location"' : '') + '><span>' + number(index) + '</span>' + escapeHtml(chapter[0]) + '</a></li>';
+          }).join('') + '</ol></div></nav>' +
+          '<a class="story-newsletter" href="#foot">Get more stories in your inbox <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>' +
+          '</div></div>' +
           '<div class="story-shop"><p class="story-shop__eyebrow">YOUR NEXT CHAPTER</p><p class="story-shop__title">Find your<br><em>freedom.</em></p><p class="story-shop__text">Explore e-bikes made for the road ahead.</p>' +
             '<div class="story-shop__art" aria-hidden="true"><span></span><div class="story-shop__bike"><img src="Images/hot/bike-trail.webp" alt="" loading="lazy" decoding="async"><canvas class="story-shop__canvas"></canvas></div></div>' +
             '<a class="story-shop__button hbtn" href="collection.html"><span>Shop Now</span><span class="story-shop__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>' +
           '</div>' +
-          '<nav class="story-toc__inner" aria-label="Table of contents"><button type="button" class="story-toc__label" id="storyTocToggle" aria-controls="storyTocList" aria-expanded="true"><span>In this story</span><span>' + number(chapters.length - 1) + ' sections <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>' +
-          '<ol id="storyTocList">' + chapters.map(function (chapter, index) {
-            return '<li><a href="#chapter-' + (index + 1) + '"' + (index === 0 ? ' aria-current="location"' : '') + '><span>' + number(index) + '</span>' + escapeHtml(chapter[0]) + '</a></li>';
-          }).join('') + '</ol></nav>' +
-          '<a class="story-newsletter" href="#foot">Get more stories in your inbox <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>' +
         '</aside>' +
       '</div>' +
       '<div class="story-related"><div class="story-related__head"><div class="sec-head"><p class="eyebrow eyebrow--dot">Keep exploring</p><h2>More <em>stories</em></h2></div><a href="blog.html">View all stories ↗</a></div>' +
@@ -127,23 +129,37 @@
     var expanded = tocToggle.getAttribute('aria-expanded') === 'true';
     tocList.hidden = expanded;
     tocToggle.setAttribute('aria-expanded', String(!expanded));
+    updateActive();
   });
   var ticking = false;
   function updateActive() {
     var active = 0;
     var threshold = window.innerHeight * .3;
+    var positions = [];
     sections.forEach(function (section, index) {
-      if (section.getBoundingClientRect().top <= threshold) active = index;
+      var rect = section.getBoundingClientRect();
+      positions.push(rect);
+      if (rect.top <= threshold) active = index;
     });
     links.forEach(function (link, index) {
       if (index === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    var start = positions[active].top;
+    var end = active + 1 < positions.length ? positions[active + 1].top : positions[active].bottom;
+    var fraction = Math.max(0, Math.min(1, (threshold - start) / Math.max(1, end - start)));
+    var trackRect = tocList.getBoundingClientRect();
+    var itemRect = links[active].parentElement.getBoundingClientRect();
+    var progress = trackRect.height
+      ? (itemRect.top - trackRect.top + itemRect.height * fraction) / trackRect.height
+      : (active + fraction) / sections.length;
+    tocList.style.setProperty('--toc-progress', Math.max(0, Math.min(1, progress)) * 100 + '%');
     ticking = false;
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(updateActive); }
   }, { passive: true });
+  window.addEventListener('resize', updateActive);
   updateActive();
   if (/^#chapter-\d+$/.test(location.hash)) {
     var target = document.getElementById(location.hash.slice(1));
